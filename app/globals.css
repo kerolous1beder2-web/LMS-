@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  /* --primary: #111828;  */
+  /* dubpicated */
+  --primary: #090d17; 
+  --primary-light: #111828; 
+  /* --primary: #101014;  */
+  /* --primary-light: #17171d;  */
+  /* new one */
+  /* --primary: #1c1a27; 
+  --primary-light: #1d1b29;  */
+
+  --secondary: white; 
+  --primary-yellow: #FFC509; 
+  --primary-blue: #067cd0; 
+  --primary-red: #C41E3A;
+  --primary-gray: #324154; 
+  --primary-red-50: #e85069; 
+  --primary-red-100:  #e03652;
+  --primary-red-200: #7c0034; 
+  --primary-dark: #080b13; 
+  --primary-yellow-dark: #e39c02; 
+  --primary-green: #05ac7e; 
+  --primary-100: #040509; 
+  --primary-hidden: rgb(156, 163, 175);
+  /* --blocks: rgb(31, 41, 55); */
+  /* --primary-light: #212d49;  */
+  /* --primary-lighter: #141c34;  */
+  /* --primary-lighter: #1b3332;  */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary); 
+  --color-secondary: var(--secondary); 
+  --color-primary-yellow: var(--primary-yellow); 
+  --color-primary-blue: var(--primary-blue); 
+  --color-primary-red: var(--primary-red); 
+  --color-primary-red-100: var(--primary-red-100); 
+  --color-primary-red-50: var(--primary-red-50); 
+  --color-primary-red-200: var(--primary-red-200); 
+   --color-primary-dark: var(--primary-dark); 
+  --color-primary-gray: var(--primary-gray); 
+  --color-primary-yellow-dark: var(--primary-yellow-dark); 
+  --color-primary-green: var(--primary-green); 
+  --color-primary-100: var(--primary-100); 
+  --color-primary-light: var(--primary-light); 
+  --color-primary-lighter: var(--primary-lighter); 
+  --color-primary-hidden: var(--primary-hidden); 
+
+}
+html{ 
+  scroll-behavior: smooth;
+}
+.transition-primary { 
+  transition: all .1s ease-in-out; 
+}
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* @media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+} */
+
+body {
+  /* background: var(--background);
+  color: var(--foreground); */
+  font-family: Arial, Helvetica, sans-serif;
+}
+.container {
+  @apply max-md:px-2;
+}
+
+.abs-center { 
+  @apply absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2;
+}
+
+
+.loader {
+  @apply w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin;
+}
+
+
+
+
+@keyframes move {
+  100% {
+    transform: translate3d(0, 0, 1px) rotate(360deg);
+  }
+}
+.background { 
+  background-image: url('../public/hero_fill_background.png'); 
+  background-size: cover; 
+  background-repeat: no-repeat; 
+  background-color: black; 
+  mix-blend-mode: multiply;
+}
+/* body { 
+ 
+} */
+.background2 { 
+   background-image: url('../public/hero.jpg'); 
+  background-size: cover; 
+  background-repeat: no-repeat; 
+  /* background-attachment: scroll; */
+  background-color: black; 
+  background-position: center 120 ; 
+  /* mix-blend-mode: multiply; */
+}
+/* .background2::after { 
+  content: ''; 
+  background-color: var(--primary);
+  opacity: .3; 
+  position: absolute; 
+  inset: 0; 
+  
+} */
+/* 
+.background {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  
+  overflow: hidden;
+  z-index: -1;
+}
+
+.ball {
+  position: absolute;
+  width: 20vmin;
+  height: 20vmin;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  animation: move linear infinite;
+}
+
+.ball:nth-child(odd) {
+    color: #04a766;
+}
+
+.ball:nth-child(even) {
+    color: var(--primary-red);
+}
+
+/* Using a custom attribute for variability */
+
+/* 
+.ball:nth-child(1) {
+  top: 77%;
+  left: 88%;
+  animation-duration: 40s;
+  animation-delay: -3s;
+  transform-origin: 16vw -2vh;
+  box-shadow: 40vmin 0 5.703076368487546vmin currentColor;
+}
+.ball:nth-child(2) {
+  top: 42%;
+  left: 2%;
+  animation-duration: 53s;
+  animation-delay: -29s;
+  transform-origin: -19vw 21vh;
+  box-shadow: -40vmin 0 5.17594621519026vmin currentColor;
+}
+.ball:nth-child(3) {
+  top: 28%;
+  left: 18%;
+  animation-duration: 49s;
+  animation-delay: -8s;
+  transform-origin: -22vw 3vh;
+  box-shadow: 40vmin 0 5.248179047256236vmin currentColor;
+}
+.ball:nth-child(4) {
+  top: 50%;
+  left: 79%;
+  animation-duration: 26s;
+  animation-delay: -21s;
+  transform-origin: -17vw -6vh;
+  box-shadow: 40vmin 0 5.279749632220298vmin currentColor;
+}
+.ball:nth-child(5) {
+  top: 46%;
+  left: 15%;
+  animation-duration: 36s;
+  animation-delay: -40s;
+  transform-origin: 4vw 0vh;
+  box-shadow: -40vmin 0 5.964309466052033vmin currentColor;
+}
+.ball:nth-child(6) {
+  top: 77%;
+  left: 16%;
+  animation-duration: 31s;
+  animation-delay: -10s;
+  transform-origin: 18vw 4vh;
+  box-shadow: 40vmin 0 5.178483653434181vmin currentColor;
+}
+.ball:nth-child(7) {
+  top: 22%;
+  left: 17%;
+  animation-duration: 55s;
+  animation-delay: -6s;
+  transform-origin: 1vw -23vh;
+  box-shadow: -40vmin 0 5.703026794398318vmin currentColor;
+}
+.ball:nth-child(8) {
+  top: 41%;
+  left: 47%;
+  animation-duration: 43s;
+  animation-delay: -28s;
+  transform-origin: 25vw -3vh;
+  box-shadow: 40vmin 0 5.196265905749415vmin currentColor;
+}  */
