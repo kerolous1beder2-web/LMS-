@@ -54,7 +54,17 @@ export default function  Page ()  {
           if(err instanceof Error) { 
             setLoading(false); 
             setError(err.message); 
-            console.error('خطأ في التسجيل:', err.message);
+            toast.error(err.message, {
+                position: "top-right",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: false,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "light",
+                transition: Bounce,
+            });
 
           }
         }
@@ -264,19 +274,25 @@ async function registerStudent(formData: FormData) {
     department: departmentMap[formData.department],
     government: formData.government,
   };
+  try {
+    const res = await fetch('http://localhost:3000/user/register', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
 
-  const res = await fetch('http://localhost:3000/user/register', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(payload),
-  });
+    if (!res.ok) {
+      const error = await res.json();
+      throw new Error(error.message || 'حذث خطأ ما، يرجى المحاولة وقت اخر');
+    }
 
-  if (!res.ok) {
-    const error = await res.json();
-    throw new Error(error.message || 'Registration failed');
-  }
+    return await res.json();
+  }catch (error) {
+    if(error instanceof Error ) { 
+      throw new Error( 'حذث خطأ ما، يرجى المحاولة وقت اخر');
+    }
+  } 
 
-  return await res.json();
 }

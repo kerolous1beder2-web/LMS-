@@ -2,27 +2,31 @@ import {createSlice, PayloadAction, createAsyncThunk} from '@reduxjs/toolkit';
 import { parseArgs } from 'util';
 import { v4 as uuidv4 } from 'uuid';
 
-export const authLoginApi = createAsyncThunk('userData/login', async (args: { phone: string; password: string }) => { 
+export const authLoginApi = createAsyncThunk('userData/login', async (args: { phone: string; password: string }, {rejectWithValue}) => { 
     const deviceId = uuidv4().toString(); 
-const res = await fetch('http://localhost:3000/user/login', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      phoneNumber: args.phone,
-      password: args.password,
-      deviceId: deviceId,
-    }),
-  });
+    try { 
+        const res = await fetch('http://localhost:3000/user/login', {
+        method: 'POST',
+        headers: {
+        'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+        phoneNumber: args.phone,
+        password: args.password,
+        deviceId: deviceId,
+        }),
+    });
 
-  if (!res.ok) {
-    // we return to the error .rejected 
-    throw new Error('بيانات الدخول غير صحيحة ')
+    if (!res.ok) {
+        // we return to the error .rejected 
+       return rejectWithValue(await res.json());
+    }
+    localStorage.setItem('uuid', deviceId)
+    return await res.json();
+} catch (error) {
+    return rejectWithValue({success: false, message:'حدث خطأ ما، يرجى المحاولة وقت اخر'}); 
+} 
 
-  }
-  localStorage.setItem('uuid', deviceId)
-  return await res.json();
 })
 
 
@@ -76,7 +80,7 @@ const authSlice = createSlice({
         }).addCase(authLoginApi.rejected, (state, action) => { 
             console.log(action)
             state.loading = false;
-            state.error = action.error.message; 
+            state.error = action.payload.message; 
         })
     },
 })

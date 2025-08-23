@@ -31,8 +31,9 @@ export default function  Page ()  {
     const router = useRouter(); 
     const onSubmit : SubmitHandler<FormFields>  =  async (data : {phone: string, password: string}) => { 
         // call the api to check the backEnd create Asynththunk
-        const result = await dispatch(authLoginApi(data)).unwrap();
-        if(result.success) { 
+        try { 
+            const result = await dispatch(authLoginApi(data)).unwrap();
+            if(result.success) { 
             toast.success('تم التسجيل بنجاح', {
             position: "top-right",
             autoClose: 5000,
@@ -45,6 +46,20 @@ export default function  Page ()  {
             transition: Bounce,
             });
             router.push('/#stages')
+        } 
+        }catch (error) {
+            console.log(error.message)
+            toast.error( (error.message as string) , {
+                position: "top-right",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: false,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "light",
+                transition: Bounce,
+                });
         } 
     }
     const userState = useSelector((state:RootState) => state.authReducer); 
